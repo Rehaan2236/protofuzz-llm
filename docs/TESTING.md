@@ -47,9 +47,13 @@ pytest tests/integration -v     # live tests (need the SUT running)
 The 2 skipped are the integration tests (no live vsftpd in the build
 environment). They are implemented and ready to run on your WSL2 machine.
 
-## NOT YET RUN (require your WSL2 + vsftpd)
+## Live runs (WSL2 + vsftpd)
 
-- live FTP control-channel round trip
-- live fuzz loops (`--run`, `--baseline`)
-- real crash/hang capture + replay against vsftpd
-- real server-log collection and GDB/core-dump triage
+The live fuzz loops (`--run`, `--baseline`) were run on 15 October 2026 against
+`127.0.0.1:2121`, with 1,000 test cases per mode. Both used `--no-llm` and made
+0 API calls. Neither run produced a crash candidate.
+
+## Not yet done
+
+- crash capture and replay against vsftpd (no crash candidates so far)
+- server-log collection and GDB/core-dump triage
