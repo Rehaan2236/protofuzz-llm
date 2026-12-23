@@ -1,0 +1,41 @@
+# FTP command reference excerpt (paraphrased for PROTOFUZZ-LLM grammar extraction)
+#
+# This is a SHORT PARAPHRASED summary of the FTP control commands used by the
+# MVP. It is NOT the full text of RFC 959. For the real specification, download
+# RFC 959 from https://www.rfc-editor.org/rfc/rfc959.txt and save it here as
+# data/rfc959.txt, then run:  python -m src.grammar.extractor --rfc data/rfc959.txt
+#
+# USER <username>
+#   Identifies the user. Normally the first command after connection.
+#   Typical replies: 331 (need password), 230 (logged in), 530 (not logged in).
+#
+# PASS <password>
+#   Supplies the password for the user named by USER. Must follow USER.
+#   Typical replies: 230 (logged in), 530 (login incorrect).
+#
+# SYST
+#   Returns the type of operating system at the server. No arguments.
+#   Typical reply: 215 NAME.
+#
+# PWD
+#   Prints the current working directory. No arguments.
+#   Typical reply: 257 "<pathname>".
+#
+# TYPE <type-code>
+#   Sets the representation type. Codes include A (ASCII), I (image/binary),
+#   E (EBCDIC), L (local byte). Typical reply: 200.
+#
+# PASV
+#   Requests the server to listen on a data port and wait for a connection.
+#   Typical reply: 227 Entering Passive Mode (h1,h2,h3,h4,p1,p2).
+#
+# LIST [pathname]
+#   Transfers a directory listing over the data connection. Requires a prior
+#   PASV (or PORT). Typical replies: 150 then 226, or 425/426/550 on error.
+#
+# QUIT
+#   Logs out and closes the control connection. Typical reply: 221.
+#
+# Session state progression for the MVP subset:
+#   CONNECTED --USER--> USER_SENT --PASS--> AUTHENTICATED --PASV-->
+#   TRANSFER_READY --LIST--> (transfer) --> AUTHENTICATED ; QUIT --> CLOSED

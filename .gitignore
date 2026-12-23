@@ -1,0 +1,30 @@
+# Secrets
+.env
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+# Generated fuzzing artifacts (keep the dirs via .gitkeep, ignore contents)
+seeds/*.json
+mutations/*.json
+crashes/crash_*/
+reports/crash_*.md
+results/*.csv
+results/*.json
+results/*.png
+# dashboard run archive (meta.json, run.log, progress.jsonl, results.json)
+results/runs/
+corpus/*
+# Generated grammar (the hand-written grammar/ftp_grammar.json IS committed)
+grammar/ftp_grammar.generated.json
+grammar/.cache/
+# OS / editor
+.DS_Store
+.vscode/
+# Dashboard frontend
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo

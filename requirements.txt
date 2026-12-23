@@ -1,0 +1,11 @@
+# PROTOFUZZ-LLM dependencies (Python 3.10+)
+# Core runtime
+anthropic>=0.39.0        # Claude API SDK (grammar extraction + plateau feedback)
+python-dotenv>=1.0.0     # load ANTHROPIC_API_KEY from .env (never hard-coded)
+# Testing
+pytest>=7.4.0
+# Results / graphs
+matplotlib>=3.7.0
+# Reserved for later raw-packet experiments (control channel uses plain sockets).
+# Optional: safe to comment out if it fails to build on your WSL image.
+scapy>=2.5.0

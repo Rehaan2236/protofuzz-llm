@@ -1,0 +1,73 @@
+{
+  "protocol": "FTP",
+  "rfc": "959",
+  "description": "Hand-written fallback grammar for the PROTOFUZZ-LLM MVP command subset. Used directly when no Claude API key is configured, and as the validation reference for Claude-extracted grammar.",
+  "terminator": "\r\n",
+  "states": ["CONNECTED", "USER_SENT", "AUTHENTICATED", "TRANSFER_READY", "TRANSFER", "CLOSED"],
+  "commands": {
+    "USER": {
+      "syntax": "USER <username>",
+      "fields": {
+        "username": {"type": "string", "min_length": 1, "max_length": 64, "required": true, "default": "anonymous"}
+      },
+      "valid_states": ["CONNECTED"],
+      "success_codes": ["331", "230"],
+      "transitions": {"331": "USER_SENT", "230": "AUTHENTICATED"}
+    },
+    "PASS": {
+      "syntax": "PASS <password>",
+      "fields": {
+        "password": {"type": "string", "min_length": 0, "max_length": 64, "required": true, "default": "test@test"}
+      },
+      "valid_states": ["USER_SENT"],
+      "success_codes": ["230"],
+      "transitions": {"230": "AUTHENTICATED"}
+    },
+    "SYST": {
+      "syntax": "SYST",
+      "fields": {},
+      "valid_states": ["AUTHENTICATED", "TRANSFER_READY"],
+      "success_codes": ["215"],
+      "transitions": {}
+    },
+    "PWD": {
+      "syntax": "PWD",
+      "fields": {},
+      "valid_states": ["AUTHENTICATED", "TRANSFER_READY"],
+      "success_codes": ["257"],
+      "transitions": {}
+    },
+    "TYPE": {
+      "syntax": "TYPE <type-code>",
+      "fields": {
+        "type_code": {"type": "enum", "values": ["A", "I", "E", "L"], "required": true, "default": "I"}
+      },
+      "valid_states": ["AUTHENTICATED", "TRANSFER_READY"],
+      "success_codes": ["200"],
+      "transitions": {}
+    },
+    "PASV": {
+      "syntax": "PASV",
+      "fields": {},
+      "valid_states": ["AUTHENTICATED"],
+      "success_codes": ["227"],
+      "transitions": {"227": "TRANSFER_READY"}
+    },
+    "LIST": {
+      "syntax": "LIST [path]",
+      "fields": {
+        "path": {"type": "string", "min_length": 0, "max_length": 128, "required": false, "default": ""}
+      },
+      "valid_states": ["TRANSFER_READY"],
+      "success_codes": ["150", "226"],
+      "transitions": {"226": "AUTHENTICATED"}
+    },
+    "QUIT": {
+      "syntax": "QUIT",
+      "fields": {},
+      "valid_states": ["CONNECTED", "USER_SENT", "AUTHENTICATED", "TRANSFER_READY", "TRANSFER"],
+      "success_codes": ["221"],
+      "transitions": {"221": "CLOSED"}
+    }
+  }
+}
